@@ -1,0 +1,37 @@
+{
+  "name": "scrypted-herald",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Send notifications and interactive camera cards to Herald TV from Scrypted.",
+  "license": "Apache-2.0",
+  "repository": "github:iwinties/scrypted-herald",
+  "scripts": {
+    "build": "NODE_ENV=production scrypted-webpack",
+    "test": "tsc --noEmit && tsx --test test/*.test.ts && npm run build",
+    "test:host": "node test/host.mjs",
+    "deploy": "NODE_ENV=production scrypted-deploy"
+  },
+  "scrypted": {
+    "name": "Herald TV",
+    "type": "DeviceProvider",
+    "interfaces": [
+      "DeviceProvider",
+      "DeviceCreator"
+    ]
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.19",
+    "@scrypted/sdk": "0.5.70",
+    "@types/node": "24.19.5",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "bonjour-service": "1.4.4"
+  },
+  "overrides": {
+    "adm-zip": "0.6.1",
+    "serialize-javascript": "7.1.5"
+  }
+}
