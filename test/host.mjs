@@ -26,17 +26,12 @@ const run = (bin, args, opts = {}) =>
 try {
   const script = readFileSync(join(source, "tools/build.sh"), "utf8");
   const pureBlock =
-    script.match(/javac -d "\$w\/test"[\s\S]*?PureTest\.java/)?.[0] || script;
+    script.match(/javac -d "\$w\/test"[\s\S]*?>&2/)?.[0] || script;
   const sources = [...pureBlock.matchAll(/"\$p\/(\w+\.java)"/g)].map((m) =>
     resolve(source, "app/src/co/tbrkr/herald", m[1]),
   );
-  for (const file of [
-    "PureTest",
-    "CompanionTest",
-    "CameraDiscoveryTest",
-    "AncsProtocolTest",
-  ])
-    sources.push(resolve(source, "app/test/co/tbrkr/herald", file + ".java"));
+  for (const m of pureBlock.matchAll(/\/src\/(app\/test\/[^\s"]+\.java)/g))
+    sources.push(resolve(source, m[1]));
   const javaHome =
     process.env.JAVA_HOME ||
     dirname(
