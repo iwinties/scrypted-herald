@@ -1,12 +1,37 @@
 {
   "name": "scrypted-herald",
   "version": "0.1.0",
-  "private": true,
   "description": "Send notifications and interactive camera cards to Herald TV from Scrypted.",
   "license": "Apache-2.0",
   "repository": "github:iwinties/scrypted-herald",
+  "homepage": "https://github.com/iwinties/scrypted-herald#readme",
+  "bugs": {
+    "url": "https://github.com/iwinties/scrypted-herald/issues"
+  },
+  "keywords": [
+    "scrypted",
+    "scrypted-plugin",
+    "plugin",
+    "herald",
+    "android-tv",
+    "google-tv",
+    "fire-tv",
+    "doorbell",
+    "camera",
+    "notification",
+    "notifier"
+  ],
+  "files": [
+    "dist/plugin.zip",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "NODE_ENV=production scrypted-webpack",
+    "prepublishOnly": "npm test",
     "test": "tsc --noEmit && tsx --test test/*.test.ts && npm run build",
     "test:host": "node test/host.mjs",
     "deploy": "NODE_ENV=production scrypted-deploy"

@@ -4,9 +4,15 @@ Send a doorbell alert to the TV, show a live camera, and use the TV remote to tr
 
 Each TV appears as a **Notifier**. A camera monitor appears as a **Switch**. Each reply, such as **Coming**, appears as a **Binary Sensor**. A shared notifier can coordinate a single reply across several TVs.
 
+## Install
+
+In Scrypted Management Console, open **Plugins -> Install**, search for **`scrypted-herald`** (or **Herald TV**), and click **Install**.
+
+The Scrypted server must be able to reach the TV on your LAN (normally port 7979). Install [Herald TV](https://github.com/iwinties/herald) 0.9.0 or newer (0.9.2+ for Amazon Fire TV running Fire OS 7 or 8; Fire OS 6 and Vega OS are not supported) with overlay permission enabled. On TV, you can sideload the Standard APK with AFTVnews Downloader code **`7352769`**.
+
 ## Install from source
 
-Use Node.js 24, npm and OpenSSL on a Linux development machine. The Scrypted server must be able to reach the TV, normally on port 7979. Use Herald TV 0.9.0 with permission to display overlays.
+Use Node.js 24, npm and OpenSSL on a Linux development machine.
 
 ```sh
 git clone https://github.com/iwinties/scrypted-herald.git
@@ -22,7 +28,7 @@ npx scrypted login scrypted.example.net:10443
 npm run deploy -- scrypted.example.net:10443
 ```
 
-Repeat the build and deploy commands for updates. This is a source distribution. The package is marked private to prevent accidental npm publication.
+Repeat the build and deploy commands when testing local changes.
 
 ## Pair a TV
 
@@ -65,7 +71,11 @@ The first valid claimed press wins. A failed or ambiguous claim leaves the reply
     "video": { "url": "rtsp://192.0.2.10:8554/door" },
     "replies": [
       { "id": "coming", "label": "Coming", "icon": "mdi:hand-wave" },
-      { "id": "leave", "label": "Leave it", "icon": "mdi:package-variant-closed" }
+      {
+        "id": "leave",
+        "label": "Leave it",
+        "icon": "mdi:package-variant-closed"
+      }
     ]
   },
   "delivery": {
@@ -95,7 +105,7 @@ Turn off monitors and choose **Revoke pairing on TV** before removing a TV from 
 
 ## Testing
 
-`npm test` type-checks the plugin, runs the local tests and builds the Scrypted bundle. The integration test also needs Linux, Docker, JDK 17 and a [Herald 0.9.0 source checkout](https://github.com/iwinties/herald/tree/0ce5622560894e9ab7d959d141062a5480e1a55c).
+`npm test` type-checks the plugin, runs the local tests and builds the Scrypted bundle. The integration test also needs Linux, Docker, JDK 17 and a [Herald 0.9.2 source checkout](https://github.com/iwinties/herald/tree/d9d1490c910c3c9826fad3953e269c002b50b774).
 
 ```sh
 HERALD_SOURCE=../herald npm run test:host

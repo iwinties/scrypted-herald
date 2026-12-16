@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: iwinties/herald
-          ref: 0ce5622560894e9ab7d959d141062a5480e1a55c
+          ref: d9d1490c910c3c9826fad3953e269c002b50b774
           path: receiver
           persist-credentials: false
       - run: HERALD_SOURCE="$PWD/receiver" npm run test:host
